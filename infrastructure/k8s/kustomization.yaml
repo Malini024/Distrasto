@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - postgres-deployment.yaml
+  - kafka-deployment.yaml
+  - ingestion-gateway.yaml
+  - ingestion-worker.yaml
+  - reconciliation-engine.yaml
+  - exception-management.yaml
+  - reporting-service.yaml
+  - notification-service.yaml
+
+secretGenerator:
+  - name: settlement-secrets
+    literals:
+      - postgres-password=settlement
+      - jwt-secret=change-me-in-production
+
+configMapGenerator:
+  - name: app-config
+    literals:
+      - kafka-bootstrap-servers=kafka:9092
+      - postgres-dsn=postgresql+asyncpg://settlement:settlement@postgres:5432/settlement_db
+      - redis-url=redis://redis:6379/0

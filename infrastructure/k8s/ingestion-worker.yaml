@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingestion-worker
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ingestion-worker
+  template:
+    metadata:
+      labels:
+        app: ingestion-worker
+    spec:
+      containers:
+      - name: worker
+        image: settlement/ingestion-worker:latest
+        env:
+        - name: KAFKA_BOOTSTRAP_SERVERS
+          value: kafka:9092
+        - name: POSTGRES_DSN
+          value: postgresql+asyncpg://settlement:settlement@postgres:5432/settlement_db
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1"
+        readinessProbe:
+          exec:
+            command: ["python", "-c", "import aiokafka; print('ok')"]
+          initialDelaySeconds: 10
+          periodSeconds: 15
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ingestion-worker
+spec:
+  selector:
+    app: ingestion-worker
+  ports:
+  - port: 80
+    targetPort: 80

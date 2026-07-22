@@ -1,0 +1,11 @@
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+aiokafka==0.10.0
+asyncpg==0.29.0
+sqlalchemy[asyncio]==2.0.23
+redis[hiredis]==5.0.1
+pyjwt==2.8.0
+pydantic==2.5.2
+pydantic-settings==2.1.0
+httpx==0.25.2
+tenacity==8.2.3

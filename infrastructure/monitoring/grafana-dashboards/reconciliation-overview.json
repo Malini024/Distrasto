@@ -1,0 +1,32 @@
+{
+  "title": "Reconciliation Overview",
+  "panels": [
+    {
+      "title": "Match Rate (%)",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "sum(rate(match_count_total{status=\"matched\"}[5m])) / sum(rate(match_count_total[5m])) * 100"
+        }
+      ]
+    },
+    {
+      "title": "Break Volume by Severity",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "sum by (severity) (break_count_total)"
+        }
+      ]
+    },
+    {
+      "title": "Ingestion Lag (seconds)",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "ingestion_lag_seconds"
+        }
+      ]
+    }
+  ]
+}

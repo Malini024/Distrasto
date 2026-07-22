@@ -1,0 +1,16 @@
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["services"]
+python_files = ["test_*.py"]
+
+[tool.coverage.run]
+source = ["shared", "services"]
+omit = ["*/tests/*", "*/__init__.py"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
